@@ -1,0 +1,75 @@
+
+
+<div class="container mt-4">
+  <div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+      Transaction Details
+    </div>
+
+    <div class="card-body p-0">
+      <table class="table table-bordered mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Account No</th>
+            <th>Branch</th>
+            <th>Balance</th>
+            <th>Amount</th>
+            <th style="width: 180px;">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let acc of accounts">
+            <td>{{ acc.accountNo }}</td>
+            <td>{{ acc.branch }}</td>
+            <td>₹ {{ acc.balance | number }}</td>
+
+            <td>
+              <input
+                type="number"
+                class="form-control"
+                [(ngModel)]="acc.amount"
+                (input)="calculateTotal()"
+                [readonly]="!acc.isEdit">
+            </td>
+
+            <td>
+              <!-- EDIT -->
+              <button
+                *ngIf="!acc.isEdit"
+                class="btn btn-sm btn-warning me-1"
+                (click)="editRow(acc)">
+                Edit
+              </button>
+
+              <!-- SAVE -->
+              <button
+                *ngIf="acc.isEdit"
+                class="btn btn-sm btn-success me-1"
+                (click)="saveRow(acc)">
+                Save
+              </button>
+
+              <!-- CANCEL -->
+              <button
+                *ngIf="acc.isEdit"
+                class="btn btn-sm btn-secondary"
+                (click)="cancelRow(acc)">
+                Cancel
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-footer text-end fw-bold">
+      Total Transaction Amount :
+      <span class="text-success">
+        ₹ {{ totalAmount | number }}
+      </span>
+    </div>
+
+  </div>
+</div>
